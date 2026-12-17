@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@import "../styles/animations.css";
+
+/* BTSW theme: white base, bright orange main, touches of green and yellow. */
+@theme {
+  /* Base and text */
+  --color-forest: #1e1a17;        /* headings / primary ink */
+  --color-night: #120d0a;         /* darkest surface, footer text */
+  --color-mist: #fffaf7;          /* soft warm section background */
+  --color-wash: #fff1e8;          /* light orange tint for cards */
+  --color-line: #f5e6dc;          /* borders and dividers */
+
+  /* Brand orange */
+  --color-brand: #ff6b1a;         /* main bright orange (accents, icons, underlines) */
+  --color-brand-strong: #cc4300;  /* buttons with white text, orange text on white */
+  --color-brand-hover: #b23a00;   /* hover / pressed state */
+  --color-coral: #ff6b1a;         /* kept for existing components */
+  --color-sky: #ff8a4c;           /* lighter orange for gradients */
+  --color-sun: #ffb38f;           /* soft peach */
+  --color-sage: #ffd5bf;          /* light peach */
+
+  /* Green touch */
+  --color-leaf: #22b573;          /* green fills and accents */
+  --color-leaf-text: #137a44;     /* green text on white (passes contrast) */
+  --color-leaf-soft: #e7f6ee;     /* green tint background */
+
+  /* Yellow touch */
+  --color-yellow: #ffc93c;        /* badges and highlights (use dark text on top) */
+  --color-yellow-soft: #fff6d6;   /* yellow tint background */
+
+  /* Compatibility aliases (existing components use these names) */
+  --color-mint: #ff6b1a;
+
+  /* Neutrals */
+  --color-ink-muted: #6b5e57;
+  --color-ink-soft: #3d312b;
+  --color-on-dark: #fff4ec;
+  --color-on-dark-muted: #e9c9b8;
+
+  /* Type */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Shadows tinted with orange */
+  --shadow-card: 0 28px 56px rgba(204, 67, 0, 0.14);
+  --shadow-float: 0 20px 40px rgba(204, 67, 0, 0.12);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: #ffffff;
+    color: var(--color-forest);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Anchor targets clear the sticky header. */
+  [id] {
+    scroll-margin-top: 88px;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
